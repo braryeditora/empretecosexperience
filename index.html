@@ -532,8 +532,8 @@ footer {
           <!-- ███ PLACEHOLDER: substituir .reel-screen por <video> ou <iframe> do reel -->
           <div class="reel">
             <div class="reel-screen">
-              <video autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
-                <source src="reel01.mp4" type="video/mp4">
+              <video autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer;">
+                <source src="REEL 01.mp4" type="video/mp4">
               </video>
             </div>
             <div class="reel-foot">
@@ -544,7 +544,7 @@ footer {
 
           <div class="reel">
             <div class="reel-screen">
-              <video autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+              <video autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer;">
                 <source src="reel02.mp4" type="video/mp4">
               </video>
             </div>
@@ -556,7 +556,7 @@ footer {
 
           <div class="reel">
             <div class="reel-screen">
-              <video autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+              <video autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer;">
                 <source src="reel03.mp4" type="video/mp4">
               </video>
             </div>
@@ -568,7 +568,7 @@ footer {
 
           <div class="reel">
             <div class="reel-screen">
-              <video autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+              <video autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer;">
                 <source src="reel04.mp4" type="video/mp4">
               </video>
             </div>
@@ -752,6 +752,19 @@ footer {
     const vis = getVisible(), page = Math.floor(current / vis);
     goTo(Math.min(Math.ceil(total/vis) - 1, page + 1));
   });
+  // Habilita controles completos e som ao clicar no vídeo
+  const reelVideos = track.querySelectorAll('.reel video');
+  reelVideos.forEach(video => {
+    video.addEventListener('click', function(e) {
+      if (!this.controls) {
+        e.preventDefault();
+        this.controls = true;
+        this.muted = false;
+        this.play();
+      }
+    });
+  });
+
   buildDots();
   window.addEventListener('resize', function(){ buildDots(); goTo(0); });
 })();
